@@ -1,6 +1,6 @@
 import React from 'react'
 import { StyleSheet } from 'react-native'
-import Animated, { useSharedValue, useAnimatedStyle, withSpring, interpolateColor, withDelay } from 'react-native-reanimated'
+import Animated, { useSharedValue, useAnimatedStyle, withSpring, interpolateColor, withDelay, runOnJS } from 'react-native-reanimated'
 import { Gesture, GestureDetector } from 'react-native-gesture-handler'
 
 import { LiquidGlassView } from './LiquidGlassView'
@@ -11,6 +11,7 @@ interface ButtonProps {
   offsetX?: number;
   offsetY?: number;
   color?: string;
+  onPressChange?: (pressed: boolean) => void;
 }
 
 const Button = ({
@@ -19,6 +20,7 @@ const Button = ({
   offsetX = 80,
   offsetY = 0,
   color = '#37cf18',
+  onPressChange,
 }: ButtonProps) => {
   const translateX = useSharedValue(0)
   const context = useSharedValue(0)
@@ -28,6 +30,9 @@ const Button = ({
     .onStart(() => {
       context.value = translateX.value
       isActive.value = withSpring(1)
+      if (onPressChange) {
+        runOnJS(onPressChange)(true)
+      }
     })
     .onUpdate((event) => {
       let newValue = context.value + event.translationX
@@ -37,6 +42,9 @@ const Button = ({
     })
     .onEnd(() => {
       isActive.value = withSpring(0)
+      if (onPressChange) {
+        runOnJS(onPressChange)(false)
+      }
       if (translateX.value > 15) {
         translateX.value = withSpring(30)
       } else {
@@ -47,6 +55,9 @@ const Button = ({
   const tap = Gesture.Tap()
     .onBegin(() => {
       isActive.value = withSpring(1)
+      if (onPressChange) {
+        runOnJS(onPressChange)(true)
+      }
     })
     .onEnd(() => {
       const targetX = translateX.value > 15 ? 0 : 30
@@ -57,6 +68,9 @@ const Button = ({
       translateX.value = withDelay(50, withSpring(targetX, {}, (finished) => {
         if (finished) {
           isActive.value = withSpring(0)
+          if (onPressChange) {
+            runOnJS(onPressChange)(false)
+          }
         }
       }))
     })
