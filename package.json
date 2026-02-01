@@ -1,6 +1,6 @@
 {
   "name": "react-native-android-liquid-glass-button",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "A liquid glass button component for React Native Android",
   "main": "lib/commonjs/index",
   "module": "lib/module/index",
