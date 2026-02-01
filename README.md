@@ -31,6 +31,9 @@ import { Button } from 'react-native-android-liquid-glass-button';
   offsetX={80}
   offsetY={0}
   color="#37cf18"
+  onToggle={(isOn) => {
+    console.log('Button State:', isOn ? 'ON' : 'OFF');
+  }}
 />
 ```
 
@@ -45,3 +48,4 @@ All props are optional.
 | `offsetX` | `number` | `80` | Horizontal offset for the glass effect. Adjust this to align the refraction with your UI. |
 | `offsetY` | `number` | `0` | Vertical offset for the glass effect. |
 | `color` | `string` | `#37cf18` | Active track color. |
+| `onToggle` | `(isOn: boolean) => void` | `-` | Callback fired when the button state toggles. `true` = ON (Right), `false` = OFF (Left). |
